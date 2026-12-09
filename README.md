@@ -113,7 +113,7 @@ The laboratory experiments are implemented using Python and its scientific compu
 | Matplotlib | Graphical visualization of mathematical functions and vector fields |
 | SciPy | Scientific and numerical computations |
 
-**Platform:** Google Colab / Python Environment
+**Platform:** Google Colab
 
 ## Structure of the Laboratory Manual
 
