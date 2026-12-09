@@ -43,6 +43,45 @@ After successful completion of the course, students will be able to:
 - **CO4:** Solve homogeneous linear ordinary differential equations (ODEs) with constant coefficients and use computational mathematics to implement algorithms for solving homogeneous linear ODEs with constant coefficients numerically.
 - **CO5:** Apply techniques such as variation of parameters and operator method to solve nonhomogeneous linear ODEs and use computational mathematics to implement algorithms for solving nonhomogeneous linear ODEs numerically.
 
+
+## CO-PO Mapping
+
+The following table represents the correlation between Course Outcomes (COs) and Programme Outcomes (POs).
+
+| CO / PO | PO1 | PO2 | PO3 | PO4 | PO5 | PO6 | PO7 | PO8 | PO9 | PO10 | PO11 |
+|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
+| CO1 | 3 | 3 | - | 2 | 3 | - | - | 1 | - | - | - |
+| CO2 | 3 | 3 | - | 2 | 3 | - | - | 1 | - | - | - |
+| CO3 | 3 | 3 | - | 2 | 3 | - | - | 1 | - | - | - |
+| CO4 | 3 | 3 | - | 2 | 3 | - | - | 1 | - | - | - |
+| CO5 | 3 | 3 | - | 2 | 3 | - | - | 1 | - | - | - |
+
+**Correlation Levels:**
+
+- 1 – Low Correlation
+- 2 – Medium Correlation
+- 3 – High Correlation
+- - – No Correlation
+
+## CO-PSO Mapping
+
+The following table represents the correlation between Course Outcomes (COs) and Programme Specific Outcomes (PSOs).
+
+| CO / PSO | PSO1 | PSO2 |
+|:---:|:---:|:---:|
+| CO1 | 2 | - |
+| CO2 | 2 | - |
+| CO3 | 2 | - |
+| CO4 | 2 | - |
+| CO5 | 2 | - |
+
+**Correlation Levels:**
+
+- 1 – Low Correlation
+- 2 – Medium Correlation
+- 3 – High Correlation
+- - – No Correlation
+
 ## List of Laboratory Experiments
 
 **Minimum 8 experiments are to be completed.**
