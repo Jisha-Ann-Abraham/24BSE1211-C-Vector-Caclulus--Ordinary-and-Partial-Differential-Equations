@@ -1,173 +1,410 @@
-# Experiment 1: Introducing Python as a Tool for Computational Mathematics
+# **EXPERIMENT NO. 4**
+## **Evaluating Divergence and Curl of a Vector Field and Visualizing Them**
 
-## 1. Aim
+### **1. Aim**
 
-To introduce Python programming as a tool for computational mathematics by performing basic programming operations, including arithmetic calculations, variable declaration, data type identification, list manipulation, looping constructs, conditional statements, function definition, file handling, and exception handling.
+To compute the divergence and curl of a given vector field using Python and visualize the original vector field and its curl in three-dimensional space.
 
-## 2. Theory
+### **2. Theory**
 
-Python is a high-level, interpreted, general-purpose programming language widely used in scientific computing, engineering applications, data analysis, and mathematical problem-solving. Its simple syntax and extensive library support make it an effective tool for computational mathematics.
+A vector field is a function that assigns a vector to every point in a region of space. It is generally represented as:
 
-This experiment introduces the fundamental concepts of Python programming.
+$$
+\vec{F}=P(x,y,z)\hat{i}+Q(x,y,z)\hat{j}+R(x,y,z)\hat{k}
+$$
 
-**1. Printing Output**
+Two important operations performed on a vector field are divergence and curl.
 
-The `print()` function is used to display messages, values, and computational results on the screen.
+**1. Divergence**
 
-**2. Basic Arithmetic Operations**
+The divergence of a vector field measures the net outward flow of the vector field from a point. It is a scalar quantity and is denoted by $\nabla \cdot \vec{F}$.
 
-Python supports fundamental arithmetic operations such as:
-- Addition (+)
-- Subtraction (-)
-- Multiplication (*)
-- Division (/)
+For a vector field
 
-These operations are essential for performing mathematical computations.
+$$
+\vec{F}=P\hat{i}+Q\hat{j}+R\hat{k}
+$$
 
-**3. Variables and Data Types**
+the divergence is defined as:
 
-Variables are used to store data in a program. Python supports different data types, including:
-- Integer (`int`): Stores whole numbers.
-- Float (`float`): Stores decimal numbers.
-- String (`str`): Stores sequences of characters.
+$$
+\nabla \cdot \vec{F}=
+\frac{\partial P}{\partial x}
++\frac{\partial Q}{\partial y}
++\frac{\partial R}{\partial z}
+$$
 
-**4. Lists**
+A positive divergence indicates a source-like behaviour, while a negative divergence indicates a sink-like behaviour. Zero divergence indicates that there is no net outward flow at that point.
 
-A list is an ordered and mutable collection of elements. Python provides various operations to manipulate lists, such as:
-- Accessing elements using index values.
-- Adding elements using `append()`.
-- Removing elements using `remove()`.
+**2. Curl**
 
-**5. Looping Constructs**
+The curl of a vector field measures the rotational tendency of the field around a point. It is a vector quantity and is denoted by $\nabla \times \vec{F}$.
 
-Loops are used to execute a block of statements repeatedly.
-- `for` loop: Executes statements for each element in a sequence.
-- `while` loop: Executes statements as long as a specified condition is true.
+For a vector field
 
-**6. Conditional Statements**
+$$
+\vec{F}=P\hat{i}+Q\hat{j}+R\hat{k}
+$$
 
-Conditional statements control the execution of a program based on specified conditions. Python provides `if`, `elif`, and `else` statements for decision-making.
+the curl is defined as:
 
-**7. Functions**
+$$
+\nabla \times \vec{F}=
+\begin{vmatrix}
+\hat{i} & \hat{j} & \hat{k}\\
+\frac{\partial}{\partial x} &
+\frac{\partial}{\partial y} &
+\frac{\partial}{\partial z}\\
+P & Q & R
+\end{vmatrix}
+$$
 
-Functions are reusable blocks of code designed to perform specific tasks. They are defined using the `def` keyword and can accept arguments and return values.
+The magnitude of the curl represents the strength of local rotation, and its direction indicates the axis of rotation.
 
-**8. File Handling**
+**Python Libraries Used**
 
-Python supports reading from and writing to files. The `open()` function is used to access files, while different modes such as `w` and `r` are used for writing and reading data, respectively.
+- **SymPy:** Used to define vector fields and compute divergence and curl symbolically.
+- **NumPy:** Used to generate three-dimensional grids and store vector components.
+- **Matplotlib:** Used to visualize vector fields using three-dimensional quiver plots.
+- **CoordSys3D:** Used to define a three-dimensional coordinate system in SymPy.
 
-**9. Exception Handling**
+### **3. Algorithm**
 
-Exception handling is used to manage runtime errors and prevent unexpected program termination. Python provides `try`, `except`, and `finally` blocks to handle exceptions effectively.
+**Part I – Divergence and Curl of a Given Vector Field**
 
-**Student Identification Seed:**
+1. Import the required libraries: NumPy, SymPy, Matplotlib, and CoordSys3D.
+2. Define a three-dimensional coordinate system.
+3. Define the vector field $\vec{F}=xy\hat{i}+yz\hat{j}+zx\hat{k}$.
+4. Compute the divergence of the vector field using `sp.vector.divergence()`.
+5. Compute the curl of the vector field using `sp.vector.curl()`.
+6. Define a three-dimensional grid of points using NumPy.
+7. Initialize arrays to store the vector field components.
+8. Initialize arrays to store the curl components.
+9. Evaluate the vector field and curl at each grid point.
+10. Plot the original vector field using a three-dimensional quiver plot.
+11. Plot the curl of the vector field using a three-dimensional quiver plot.
 
-The last two digits of the student's roll number are used as the identification seed (`ROLL_SEED`). This value is incorporated into the conditional statement to generate a student-specific numerical value.
+**Part II – Application: Fluid Flow in a Cylindrical Pipe**
 
-## 3. Algorithm
+12. Define the three-dimensional velocity field:
 
-1. Start the program.
-2. Initialize the student identification seed using the last two digits of the roll number.
-3. Display the message "Hello, World!" using the `print()` function.
-4. Declare two variables and perform basic arithmetic operations such as addition, subtraction, multiplication, and division.
-5. Declare variables of integer, float, and string data types and display their values.
-6. Create a list of fruits, access its elements, add a new element using `append()`, and remove an element using `remove()`.
-7. Demonstrate the `for` loop and `while` loop by generating a sequence of numbers.
-8. Calculate a number using the student identification seed and check whether it is positive, negative, or zero using conditional statements.
-9. Define a function to greet a given name and call the function with different arguments.
-10. Create a text file, write data into it, read the contents, and display them.
-11. Demonstrate exception handling by performing a division-by-zero operation using `try`, `except`, and `finally` blocks.
-12. Display the appropriate output for each operation.
-13. Stop the program.
+$$
+\vec{V}(x,y,z)=-y\hat{i}+x\hat{j}+0\hat{k}
+$$
 
-## 4. Case
+13. Compute the divergence of the velocity field.
+14. Compute the curl of the velocity field.
+15. Generate a three-dimensional grid of points.
+16. Evaluate the velocity field and its curl at each grid point.
+17. Visualize the velocity field and its curl using three-dimensional vector plots.
 
-Write and execute foundational Python programs demonstrating:
+**Part III – Application: Electromagnetic Field Distribution in Space**
 
-1. Hello World.
-2. Basic Arithmetic Operations (a = 5, b = 3).
-3. Variables and Data Types (x = 10, y = 3.14, z = "Python").
-4. List creation and manipulation (fruits = ["apple", "banana", "cherry"]).
-5. `for` and `while` loops.
-6. `if-elif-else` conditional statements.
-7. Function definition and calling.
-8. File reading and writing (`example.txt`).
-9. Exception handling for division by zero (10/0).
+18. Define the electric field:
 
-## 5. Python Program
+$$
+\vec{E}(x,y,z)=2x\hat{i}+(x+y)\hat{j}+3z\hat{k}
+$$
+
+19. Compute the divergence of the electric field.
+20. Compute the curl of the electric field.
+21. Generate a three-dimensional grid of points.
+22. Evaluate the electric field and its curl at each grid point.
+23. Visualize the original electric field and its curl using three-dimensional quiver plots.
+
+### **4. Case**
+
+Find the divergence and curl of the vector field
+
+$$
+\vec{F}=xy\hat{i}+yz\hat{j}+zx\hat{k}
+$$
+
+and plot the vector fields.
+
+**Python Program**
 
 ```python
-# Student Identification Seed (Enter last 2 digits of your Roll Number)
-ROLL_SEED = 42  # Modify this value (e.g., 01 to 99)
+import sympy as sp
+import numpy as np
+import matplotlib.pyplot as plt
+from sympy.vector import CoordSys3D
 
-# 1. Hello World
-print("1. Hello, World!")
+# Define the coordinate system
+N = sp.vector.CoordSys3D('N')
 
-# 2. Basic Arithmetic Operations
-a = 5
-b = 3
-print(f"2. Arithmetic (a={a}, b={b}) -> Addition: {a + b} | Subtraction: {a - b} | Multiplication: {a * b} | Division: {a / b:.4f}")
+# Define the vector field
+F = (N.x * N.y) * N.i + (N.y * N.z) * N.j + (N.z * N.x) * N.k
+F
 
-# 3. Variables and Data Types
-x = 10
-y = 3.14
-z = "Python"
-print(f"3. Data Types -> Integer: {x} | Float: {y} | String: {z}")
+# Compute the divergence
+divergence_F = sp.vector.divergence(F)
+divergence_F
 
-# 4. Lists: Creating, accessing, adding, and removing elements
-fruits = ["apple", "banana", "cherry"]
-print("4. Initial List:", fruits, "| First fruit:", fruits[0])
-fruits.append("orange")
-print("   Updated list after append:", fruits)
-fruits.remove("banana")
-print("   List after removal:", fruits)
+# Compute the curl
+curl_F = sp.vector.curl(F)
+curl_F
 
-# 5. Loops: For loop and While loop
-for_iters = [i for i in range(5)]
-print("5. For loop iterations:", for_iters)
-count = 0
-while_iters = []
-while count < 5:
-    while_iters.append(count)
-    count += 1
-print("   While loop iterations:", while_iters)
+# Define the grid
+x_vals = np.linspace(-3, 3, 10)
+y_vals = np.linspace(-3, 3, 10)
+z_vals = np.linspace(-3, 3, 10)
+X, Y, Z = np.meshgrid(x_vals, y_vals, z_vals)
 
-# 6. Conditional Statements (if, elif, else)
-number = 7 + (ROLL_SEED % 5)
-if number > 0:
-    print(f"6. Conditional Check ({number}): Positive number")
-elif number == 0:
-    print("6. Conditional Check: Zero")
-else:
-    print("6. Conditional Check: Negative number")
+# Initialize arrays to store the vector field components
+U = np.zeros_like(X)
+V = np.zeros_like(Y)
+W = np.zeros_like(Z)
 
-# 7. Functions: Defining and calling functions
-def greet(name):
-    return "Hello, " + name
+# Initialize arrays to store the curl components
+Curl_U = np.zeros_like(X)
+Curl_V = np.zeros_like(Y)
+Curl_W = np.zeros_like(Z)
 
-print("7. Function Calls:", greet("Alice"), "|", greet("Bob"))
+# Evaluate the vector field and curl at each grid point
+for i in range(X.shape[0]):
+    for j in range(X.shape[1]):
+        for k in range(X.shape[2]):
+            point = {
+                N.x: X[i, j, k],
+                N.y: Y[i, j, k],
+                N.z: Z[i, j, k]
+            }
 
-# 8. Reading and Writing Files
-with open("example.txt", "w") as file:
-    file.write("Hello, World!\n")
-    file.write(f"This is a simple file verified for Roll Seed {ROLL_SEED}.")
+            F_evaluated = F.subs(point)
+            U[i, j, k] = float(F_evaluated.dot(N.i))
+            V[i, j, k] = float(F_evaluated.dot(N.j))
+            W[i, j, k] = float(F_evaluated.dot(N.k))
 
-with open("example.txt", "r") as file:
-    content = file.read()
-    print("8. File content:\n" + content)
+            curl_evaluated = curl_F.subs(point)
+            Curl_U[i, j, k] = float(curl_evaluated.dot(N.i))
+            Curl_V[i, j, k] = float(curl_evaluated.dot(N.j))
+            Curl_W[i, j, k] = float(curl_evaluated.dot(N.k))
 
-# 9. Basic Exception Handling (try, except, finally)
-try:
-    result = 10 / 0
-except ZeroDivisionError:
-    print("9. Error: Division by zero is not allowed.")
-finally:
-    print("   Finally block: This will always execute.")
+# Plot the original vector field
+fig = plt.figure(figsize=(12, 6))
+
+ax1 = fig.add_subplot(121, projection='3d')
+ax1.quiver(X, Y, Z, U, V, W, length=1, normalize=True)
+ax1.set_xlabel('X')
+ax1.set_ylabel('Y')
+ax1.set_zlabel('Z')
+ax1.set_title('Original Vector Field')
+
+# Plot the curl of the vector field
+ax2 = fig.add_subplot(122, projection='3d')
+ax2.quiver(
+    X, Y, Z, Curl_U, Curl_V, Curl_W,
+    length=1, normalize=True, color='r'
+)
+ax2.set_xlabel('X')
+ax2.set_ylabel('Y')
+ax2.set_zlabel('Z')
+ax2.set_title('Curl of the Vector Field')
+
+plt.tight_layout()
+plt.show()
 ```
 
-## 6. Result and Discussion
+### **5. Applications**
 
-The basic concepts of Python programming were successfully implemented and executed. Arithmetic operations, data types, lists, loops, conditional statements, functions, file handling, and exception handling were demonstrated. The experiment provided a foundation for using Python in computational mathematics and solving mathematical problems.
+#### **5.1 Application Problem: Fluid Flow in a Cylindrical Pipe**
+
+Consider a cylindrical pipe through which fluid is flowing. The velocity field of the fluid inside the pipe is described by a three-dimensional vector field:
+
+$$
+\vec{V}(x,y,z)=-y\hat{i}+x\hat{j}+0\hat{k}
+$$
+
+(i) Determine the divergence $\nabla \cdot \vec{V}$, which measures the net rate of fluid flow out of a point, at any point $(x,y,z)$ in the pipe.
+
+(ii) Determine the curl $\nabla \times \vec{V}$, which measures the rotation or swirling strength of the fluid around a point, at any point $(x,y,z)$ in the pipe.
+
+**Python Program**
+
+```python
+import sympy as sp
+import numpy as np
+import matplotlib.pyplot as plt
+
+# Define the coordinate system
+N = sp.vector.CoordSys3D('N')
+
+# Define the vector field
+F = (-N.y) * N.i + (N.x) * N.j + (0 * N.z) * N.k
+F
+
+# Compute the divergence
+divergence_F = sp.vector.divergence(F)
+divergence_F
+
+# Compute the curl
+curl_F = sp.vector.curl(F)
+curl_F
+
+# Define the grid
+x_vals = np.linspace(-3, 3, 10)
+y_vals = np.linspace(-3, 3, 10)
+z_vals = np.linspace(-3, 3, 10)
+X, Y, Z = np.meshgrid(x_vals, y_vals, z_vals)
+
+# Initialize arrays to store the vector field components
+U = np.zeros_like(X)
+V = np.zeros_like(Y)
+W = np.zeros_like(Z)
+
+# Initialize arrays to store the curl components
+Curl_U = np.zeros_like(X)
+Curl_V = np.zeros_like(Y)
+Curl_W = np.zeros_like(Z)
+
+# Evaluate the vector field and curl at each grid point
+for i in range(X.shape[0]):
+    for j in range(X.shape[1]):
+        for k in range(X.shape[2]):
+            point = {
+                N.x: X[i, j, k],
+                N.y: Y[i, j, k],
+                N.z: Z[i, j, k]
+            }
+
+            F_evaluated = F.subs(point)
+            U[i, j, k] = float(F_evaluated.dot(N.i))
+            V[i, j, k] = float(F_evaluated.dot(N.j))
+            W[i, j, k] = float(F_evaluated.dot(N.k))
+
+            curl_evaluated = curl_F.subs(point)
+            Curl_U[i, j, k] = float(curl_evaluated.dot(N.i))
+            Curl_V[i, j, k] = float(curl_evaluated.dot(N.j))
+            Curl_W[i, j, k] = float(curl_evaluated.dot(N.k))
+
+# Plot the original vector field
+fig = plt.figure(figsize=(12, 6))
+
+ax1 = fig.add_subplot(121, projection='3d')
+ax1.quiver(X, Y, Z, U, V, W, length=1, normalize=True)
+ax1.set_xlabel('X')
+ax1.set_ylabel('Y')
+ax1.set_zlabel('Z')
+ax1.set_title('Original Vector Field')
+
+# Plot the curl of the vector field
+ax2 = fig.add_subplot(122, projection='3d')
+ax2.quiver(
+    X, Y, Z, Curl_U, Curl_V, Curl_W,
+    length=1, normalize=True, color='r'
+)
+ax2.set_xlabel('X')
+ax2.set_ylabel('Y')
+ax2.set_zlabel('Z')
+ax2.set_title('Curl of the Vector Field')
+
+plt.tight_layout()
+plt.show()
+```
+
+#### **5.2 Application Problem: Electromagnetic Field Distribution**
+
+In an electromagnetic system, the electric field intensity at a point in space is represented by the vector field:
+
+$$
+\vec{E}(x,y,z)=2x\hat{i}+(x+y)\hat{j}+3z\hat{k}
+$$
+
+- Compute the divergence of the electric field vector.
+- Compute the curl of the electric field to check whether circulating field exists.
+- Visualize the vector field and its curl using Python.
+
+**Python Program**
+
+```python
+# Import required libraries
+import sympy as sp
+import numpy as np
+import matplotlib.pyplot as plt
+from sympy.vector import CoordSys3D
+
+# Define 3D coordinate system
+N = CoordSys3D('N')
+
+# Define the electric field
+E = (2 * N.x) * N.i + (N.x + N.y) * N.j + (3 * N.z) * N.k
+E
+
+# Divergence of electric field
+div_E = sp.vector.divergence(E)
+div_E
+
+# Curl of electric field
+curl_E = sp.vector.curl(E)
+curl_E
+
+# Define the grid
+x_vals = np.linspace(-2, 2, 6)
+y_vals = np.linspace(-2, 2, 6)
+z_vals = np.linspace(-2, 2, 6)
+
+X, Y, Z = np.meshgrid(x_vals, y_vals, z_vals)
+
+# Initialize arrays to store the electric field components
+U = np.zeros_like(X)
+Vv = np.zeros_like(Y)
+W = np.zeros_like(Z)
+
+# Initialize arrays to store the curl components
+Curl_U = np.zeros_like(X)
+Curl_V = np.zeros_like(Y)
+Curl_W = np.zeros_like(Z)
+
+# Evaluate the electric field and curl at each grid point
+for i in range(X.shape[0]):
+    for j in range(X.shape[1]):
+        for k in range(X.shape[2]):
+
+            point = {
+                N.x: X[i, j, k],
+                N.y: Y[i, j, k],
+                N.z: Z[i, j, k]
+            }
+
+            E_evaluated = E.subs(point)
+            U[i, j, k] = float(E_evaluated.dot(N.i))
+            Vv[i, j, k] = float(E_evaluated.dot(N.j))
+            W[i, j, k] = float(E_evaluated.dot(N.k))
+
+            curl_evaluated = curl_E.subs(point)
+            Curl_U[i, j, k] = float(curl_evaluated.dot(N.i))
+            Curl_V[i, j, k] = float(curl_evaluated.dot(N.j))
+            Curl_W[i, j, k] = float(curl_evaluated.dot(N.k))
+
+# Plot the original electric field
+fig = plt.figure(figsize=(12, 6))
+
+ax1 = fig.add_subplot(121, projection='3d')
+ax1.quiver(X, Y, Z, U, Vv, W, normalize=True, length=1)
+ax1.set_xlabel('X')
+ax1.set_ylabel('Y')
+ax1.set_zlabel('Z')
+ax1.set_title('Electric Field Distribution')
+
+# Plot the curl of the electric field
+ax2 = fig.add_subplot(122, projection='3d')
+ax2.quiver(
+    X, Y, Z, Curl_U, Curl_V, Curl_W,
+    normalize=True, length=1
+)
+ax2.set_xlabel('X')
+ax2.set_ylabel('Y')
+ax2.set_zlabel('Z')
+ax2.set_title('Curl of Electric Field')
+
+plt.tight_layout()
+plt.show()
+```
+
+### **6. Result and Discussion**
+
+The divergence and curl of the given vector fields were successfully computed using SymPy. Divergence was identified as a scalar quantity, whereas curl was identified as a vector quantity. The original vector fields and their corresponding curl fields were visualized using three-dimensional quiver plots in Matplotlib. The application problems demonstrated the use of divergence and curl in analysing fluid flow and electromagnetic field distributions.
 
 
 Google Colab File: [Colab File](https://colab.research.google.com/drive/1pLqY2cvz5WbrASRaJE4YsbIO6bvmuI2j)
