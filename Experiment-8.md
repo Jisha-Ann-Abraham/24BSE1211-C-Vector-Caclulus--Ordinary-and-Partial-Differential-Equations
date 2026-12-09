@@ -248,3 +248,4 @@ plt.show()
 
 The given non-homogeneous linear differential equations were successfully solved using Python by applying the specified initial conditions. The corresponding solutions were visualized graphically, demonstrating the application of computational methods in solving differential equations and analyzing forced vibration systems.
 
+Google Colab File: [Colab File](https://colab.research.google.com/drive/1yey1QDH_qYtVINaNx90BVDJI-e-kb4rH)
